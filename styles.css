@@ -31,10 +31,16 @@ body{
 .timer{background:rgba(255,255,255,0.04);padding:6px 10px;border-radius:8px;font-weight:600}
 .card{padding:18px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 6px 24px rgba(2,6,23,0.6)}
 .choices{display:grid;gap:10px;margin-top:12px}
-.choice{padding:12px;border-radius:8px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.02);cursor:pointer;transition:all .12s;display:flex;align-items:center;gap:10px}
-.choice:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(2,6,23,0.5)}
-.choice.correct{background:linear-gradient(90deg, rgba(110,231,183,0.12), rgba(96,165,250,0.06));border-color:rgba(110,231,183,0.25)}
-.choice.wrong{background:linear-gradient(90deg, rgba(251,113,133,0.06), rgba(255,255,255,0.02));border-color:rgba(251,113,133,0.2)}
+.choice{padding:14px 16px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);cursor:pointer;transition:all .12s;display:flex;align-items:center;gap:12px;font-size:1rem;font-weight:600;color:var(--accent)}
+.choice:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(2,6,23,0.55)}
+.choice:focus{outline:none;box-shadow:0 0 0 3px rgba(96,165,250,0.18)}
+.choice.correct{background:linear-gradient(90deg, rgba(16,185,129,0.12), rgba(6,95,70,0.04));border-color:rgba(16,185,129,0.35);color:#bfffe3}
+.choice.wrong{background:linear-gradient(90deg, rgba(244,63,94,0.12), rgba(255,255,255,0.02));border-color:rgba(244,63,94,0.35);color:#ffd7dc}
+
+/* Add check/cross icons before choices when marked correct/wrong */
+.choice.correct::before,.choice.wrong::before{content:"";display:inline-block;width:18px;height:18px;border-radius:50%;flex:0 0 18px}
+.choice.correct::before{background:linear-gradient(45deg,#10b981,#059669);mask-image:radial-gradient(circle at 30% 35%, rgba(0,0,0,1) 0 40%, rgba(0,0,0,0) 41%);}
+.choice.wrong::before{background:linear-gradient(45deg,#f43f5e,#ef4444)}
 .actions{display:flex;justify-content:flex-end;margin-top:12px}
 .btn{background:transparent;color:var(--accent);padding:8px 14px;border-radius:8px;border:1px solid rgba(110,231,183,0.18);cursor:pointer}
 .btn-primary{background:var(--primary);color:#02204b;border:none}

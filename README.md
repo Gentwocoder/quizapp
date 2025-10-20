@@ -19,7 +19,7 @@ Each question is an object with these fields:
 - question: string
 - choices: array of strings
 - answer: index of correct choice (0-based)
-- time: optional seconds for timer
+- time: optional seconds for timer (if present the question will show a countdown)
 
 Notes
 

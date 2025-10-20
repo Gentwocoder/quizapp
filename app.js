@@ -12,7 +12,6 @@ const currentEl = document.getElementById('current');
 const totalEl = document.getElementById('total');
 const nextBtn = document.getElementById('nextBtn');
 const timerEl = document.getElementById('timer');
-const timerToggle = document.getElementById('timerToggle');
 const scoreText = document.getElementById('scoreText');
 const playerNameInput = document.getElementById('playerName');
 const saveScoreBtn = document.getElementById('saveScoreBtn');
@@ -116,8 +115,8 @@ function renderQuestion(){
     choicesEl.appendChild(btn);
   });
 
-  // Timer
-  if (timerToggle.checked && (typeof q.time === 'number' && q.time > 0)){
+  // Timer: run only if question has a `time` value
+  if (typeof q.time === 'number' && q.time > 0){
     timeRemaining = q.time;
     updateTimerDisplay(timeRemaining);
     timer = setInterval(() => {
