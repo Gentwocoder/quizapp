@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dynamic Quiz Game</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Dynamic Quiz Game</h1>
+      <div class="controls">
+        <label class="switch">
+          <input id="timerToggle" type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+        <span class="label">Timer</span>
+      </div>
+    </header>
+
+    <section id="game" class="game">
+      <div id="loader" class="loader">Loading questions...</div>
+
+      <div id="quiz" class="quiz hidden">
+        <div class="status">
+          <div id="progress">Question <span id="current">1</span>/<span id="total">1</span></div>
+          <div id="timer" class="timer">00:00</div>
+        </div>
+
+        <div id="questionCard" class="card">
+          <h2 id="question">Question text</h2>
+          <div id="choices" class="choices"></div>
+        </div>
+
+        <div class="actions">
+          <button id="nextBtn" class="btn btn-primary" disabled>Next</button>
+        </div>
+      </div>
+
+      <div id="endScreen" class="end-screen hidden">
+        <h2>Quiz Finished</h2>
+        <p id="scoreText">You scored 0 / 0</p>
+        <div class="enter-name">
+          <input id="playerName" placeholder="Enter your name" />
+          <button id="saveScoreBtn" class="btn">Save Score</button>
+        </div>
+        <div class="leaderboard">
+          <h3>Leaderboard</h3>
+          <ol id="leaderboardList"></ol>
+        </div>
+        <div class="end-actions">
+          <button id="restartBtn" class="btn">Play Again</button>
+        </div>
+      </div>
+
+      <div id="error" class="error hidden"></div>
+    </section>
+
+    <footer class="footer">
+      <p>Questions loaded from <code>questions.json</code>. Responsive and accessible.</p>
+    </footer>
+  </main>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
