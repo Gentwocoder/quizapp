@@ -24,6 +24,7 @@ let score = 0;
 let selectedIndex = null;
 let timer = null;
 let timeRemaining = 0;
+let autoAdvanceTimer = null;
 
 async function init() {
   try {
@@ -143,6 +144,8 @@ function onChoiceClicked(e){
 }
 
 function evaluateAnswer(){
+  // cancel any pending auto-advance
+  if (autoAdvanceTimer) { clearTimeout(autoAdvanceTimer); autoAdvanceTimer = null; }
   const q = questions[currentIndex];
   const correct = q.answer;
   const choiceButtons = Array.from(choicesEl.children);
@@ -172,6 +175,17 @@ function handleTimeout(){
     if (idx === correct) btn.classList.add('correct');
   });
   nextBtn.disabled = false;
+  // auto-advance after a short delay
+  if (autoAdvanceTimer) { clearTimeout(autoAdvanceTimer); autoAdvanceTimer = null; }
+  autoAdvanceTimer = setTimeout(() => {
+    // if still on same question, advance
+    if (currentIndex < questions.length - 1) {
+      currentIndex += 1;
+      renderQuestion();
+    } else {
+      showEnd();
+    }
+  }, 1500);
 }
 
 function updateTimerDisplay(s){
@@ -185,6 +199,8 @@ function clearTimer(){
 }
 
 nextBtn.addEventListener('click', () => {
+  // cancel any pending auto-advance
+  if (autoAdvanceTimer) { clearTimeout(autoAdvanceTimer); autoAdvanceTimer = null; }
   currentIndex += 1;
   if (currentIndex >= questions.length){
     showEnd();
